@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — DevMind</title>
+<link rel="stylesheet" href="/styles/global.css">
+<style>
+.about-hero { padding:160px 0 100px; position:relative; overflow:hidden; }
+.about-hero h1 { font-size:clamp(48px,6vw,80px); letter-spacing:-3px; max-width:700px; margin-bottom:28px; }
+.about-hero p { font-size:20px; color:var(--text-muted); max-width:580px; line-height:1.7; margin-bottom:48px; }
+.about-hero .meta { display:flex; gap:40px; flex-wrap:wrap; }
+.about-meta-item .num { font-family:var(--display); font-size:40px; font-weight:800; color:var(--purple-light); display:block; }
+.about-meta-item .lbl { font-size:13px; color:var(--text-muted); }
+
+.mission-block { background:linear-gradient(135deg,rgba(124,92,252,0.08),rgba(0,212,180,0.04)); border:1px solid var(--border); border-radius:24px; padding:60px; margin:60px 0; }
+.mission-block h2 { font-size:40px; letter-spacing:-1.5px; margin-bottom:20px; }
+.mission-block p { font-size:18px; color:var(--text-mid); line-height:1.8; max-width:700px; }
+
+.team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:48px; }
+.team-card { background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:28px; text-align:center; transition:border-color 0.3s; }
+.team-card:hover { border-color:var(--border-hover); }
+.team-avatar { width:72px; height:72px; border-radius:50%; margin:0 auto 16px; background:linear-gradient(135deg,var(--purple),var(--teal)); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-size:28px; font-weight:800; color:#fff; }
+.team-card h3 { font-size:18px; margin-bottom:4px; }
+.team-card .role { font-size:13px; color:var(--purple-light); margin-bottom:12px; font-family:var(--mono); }
+.team-card p { font-size:13px; color:var(--text-muted); line-height:1.6; }
+
+.values-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:48px; }
+.value-card { background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:32px; }
+.value-card .icon { font-size:32px; margin-bottom:16px; }
+.value-card h3 { font-size:20px; margin-bottom:10px; }
+.value-card p { font-size:14px; color:var(--text-muted); line-height:1.7; }
+
+.timeline { display:flex; flex-direction:column; gap:0; margin-top:48px; }
+.timeline-item { display:flex; gap:28px; position:relative; padding-bottom:40px; }
+.timeline-item::before { content:''; position:absolute; left:19px; top:44px; width:2px; bottom:0; background:rgba(124,92,252,0.2); }
+.timeline-item:last-child::before { display:none; }
+.timeline-item:last-child { padding-bottom:0; }
+.tl-dot { width:40px; height:40px; border-radius:50%; background:rgba(124,92,252,0.15); border:2px solid rgba(124,92,252,0.4); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:12px; color:var(--purple-light); flex-shrink:0; }
+.tl-content h4 { font-family:var(--display); font-size:18px; font-weight:700; margin-bottom:4px; }
+.tl-content .date { font-family:var(--mono); font-size:12px; color:var(--purple-light); margin-bottom:8px; letter-spacing:1px; }
+.tl-content p { font-size:14px; color:var(--text-muted); }
+
+@media(max-width:900px){ .team-grid{grid-template-columns:1fr 1fr;} .values-grid{grid-template-columns:1fr;} }
+@media(max-width:600px){ .team-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav id="navbar">
+  <a href="/" class="nav-logo">DevMind</a>
+  <div class="nav-links">
+    <a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/about" class="active">About</a><a href="/contact">Contact</a>
+    <a href="/#waitlist" class="nav-cta">Get Early Access →</a>
+  </div>
+  <button class="nav-mobile-btn" id="mobileBtn">☰</button>
+</nav>
+<div class="nav-mobile-menu" id="mobileMenu">
+  <button class="nav-mobile-close" id="mobileClose">✕</button>
+  <a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/about">About</a><a href="/contact">Contact</a>
+</div>
+
+<div class="about-hero">
+  <div class="orb-bg">
+    <div class="orb orb-purple" style="width:500px;height:500px;top:-150px;right:-100px;opacity:0.2;"></div>
+    <div class="orb orb-teal" style="width:300px;height:300px;bottom:-50px;left:-50px;opacity:0.15;animation-delay:-4s;"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="section-tag">Our story</div>
+    <h1>We built the tool we always <span style="color:var(--purple-light);">wished existed.</span></h1>
+    <p>Three engineers from IIT Bombay, frustrated by paying $20/month in USD for tools that didn't understand Razorpay, GST, or Hinglish — so we built our own.</p>
+    <div class="about-meta">
+      <div class="about-meta-item"><span class="num">5.8M</span><span class="lbl">Target developers</span></div>
+      <div class="about-meta-item"><span class="num">2,400+</span><span class="lbl">Waitlist signups</span></div>
+      <div class="about-meta-item"><span class="num">2025</span><span class="lbl">Founded in Bangalore</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="mission-block reveal">
+      <div class="section-tag">Mission</div>
+      <h2>Give every Indian developer a world-class AI engineering partner</h2>
+      <p>India produces the world's second-largest developer workforce. Yet the best AI coding tools are built for Silicon Valley — priced in USD, trained on American codebases, blind to Razorpay, GST, Hinglish, and the realities of Indian enterprise tech. We're changing that.</p>
+    </div>
+
+    <!-- TEAM -->
+    <div class="section-tag" style="margin-top:60px;">The team</div>
+    <h2 class="section-title reveal">Built by engineers, for engineers</h2>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">A</div>
+        <h3>Aarav Mehta</h3>
+        <div class="role">Co-founder & CEO</div>
+        <p>Ex-Razorpay engineering lead. IIT Bombay CS. Built payment infrastructure used by 2M+ merchants.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">P</div>
+        <h3>Priya Krishnan</h3>
+        <div class="role">Co-founder & CTO</div>
+        <p>Ex-Google Brain, NLP researcher. IIT Madras. Published 12 papers on code generation models.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar">R</div>
+        <h3>Rohan Gupta</h3>
+        <div class="role">Co-founder & CPO</div>
+        <p>Ex-Atlassian product. IIM Bangalore MBA. Built developer tools used by 50,000+ engineers.</p>
+      </div>
+    </div>
+
+    <!-- VALUES -->
+    <div style="margin-top:80px;">
+      <div class="section-tag">What we believe</div>
+      <h2 class="section-title reveal">Our values</h2>
+      <div class="values-grid">
+        <div class="value-card reveal"><div class="icon">🇮🇳</div><h3>India-first, always</h3><p>Every product decision starts with: does this serve Indian developers better? INR pricing, Indian servers, Indian APIs, Indian languages — not afterthoughts but core requirements.</p></div>
+        <div class="value-card reveal"><div class="icon">🔒</div><h3>Your code stays yours</h3><p>We will never train on your code without explicit permission. On-premise option means your proprietary code never touches our infrastructure. Trust is non-negotiable.</p></div>
+        <div class="value-card reveal"><div class="icon">⚡</div><h3>Ship fast, iterate faster</h3><p>We move at startup speed. Weekly releases. Real bugs fixed in 24 hours. Features requested by users shipped within two weeks. No bloated roadmaps gathering dust.</p></div>
+        <div class="value-card reveal"><div class="icon">🤝</div><h3>Developers first</h3><p>We build for the people using the product, not the managers buying it. Every feature we build saves time for an actual developer sitting at a keyboard somewhere in India.</p></div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div id="blog" style="margin-top:80px;">
+      <div class="section-tag">Journey</div>
+      <h2 class="section-title reveal">How we got here</h2>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="tl-dot">Q1</div>
+          <div class="tl-content"><div class="date">JAN 2025</div><h4>The idea is born</h4><p>Three of us complain about paying $20/month for Copilot at a chai session in Koramangala. Decide to build the solution over a weekend hackathon.</p></div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="tl-dot">Q1</div>
+          <div class="tl-content"><div class="date">FEB 2025</div><h4>First working prototype</h4><p>Build a VS Code extension that understands Hinglish prompts and knows Razorpay's API better than GitHub Copilot. Show it to 20 friends. All 20 want to use it.</p></div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="tl-dot">Q2</div>
+          <div class="tl-content"><div class="date">APR 2025</div><h4>₹50L pre-seed funding</h4><p>Raise pre-seed from Blume Ventures and angels from Razorpay, CRED, and Zepto. Quit our jobs. Move into a shared office in Bangalore.</p></div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="tl-dot">Q2</div>
+          <div class="tl-content"><div class="date">JUN 2025</div><h4>2,400+ waitlist signups</h4><p>Launch waitlist. 2,400 developers sign up in the first week after a single tweet from a well-known Indian developer. Zero paid marketing.</p></div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="tl-dot">Q3</div>
+          <div class="tl-content"><div class="date">COMING SOON</div><h4>Public launch</h4><p>Early access opens. First 500 signups get 3 months free. Enterprise pilot with 2 Bangalore-based BFSI companies starts.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAREERS -->
+    <div id="careers" style="margin-top:80px; text-align:center;">
+      <div class="section-tag" style="justify-content:center;">Join us</div>
+      <h2 class="section-title reveal">We're hiring</h2>
+      <p class="section-sub reveal" style="margin:0 auto 40px;">We're a small team that moves fast. Looking for engineers and designers who care deeply about Indian developers.</p>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:40px;">
+        <div class="card reveal" style="text-align:left;"><div class="badge badge-teal" style="margin-bottom:12px;">Engineering</div><h4 style="font-size:16px;margin-bottom:8px;">Senior ML Engineer</h4><p style="font-size:13px;color:var(--text-muted);">Fine-tune code generation models. Python, PyTorch.</p></div>
+        <div class="card reveal" style="text-align:left;"><div class="badge badge-purple" style="margin-bottom:12px;">Product</div><h4 style="font-size:16px;margin-bottom:8px;">Product Designer</h4><p style="font-size:13px;color:var(--text-muted);">Design developer tools. Figma, design systems.</p></div>
+        <div class="card reveal" style="text-align:left;"><div class="badge badge-amber" style="margin-bottom:12px;">Growth</div><h4 style="font-size:16px;margin-bottom:8px;">Developer Advocate</h4><p style="font-size:13px;color:var(--text-muted);">Build community. Write content. Speak at meetups.</p></div>
+      </div>
+      <a href="mailto:careers@devmind.in" class="btn btn-secondary reveal">View all openings →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="footer-logo">DevMind</span><p>India's AI coding agent for 5.8 million developers.</p></div>
+      <div class="footer-col"><h4>Product</h4><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/about#careers">Careers</a><a href="/contact">Contact</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 <span class="accent">DevMind</span>. Built in India 🇮🇳</p><p>Privacy · Terms</p></div>
+  </div>
+</footer>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

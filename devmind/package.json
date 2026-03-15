@@ -1,0 +1,18 @@
+{
+  "name": "devmind-website",
+  "version": "1.0.0",
+  "description": "DevMind - AI Coding Agent for India",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "NODE_ENV=production node server.js",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "nodemailer": "^6.9.7",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

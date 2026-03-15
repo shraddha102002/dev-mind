@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — DevMind</title>
+<meta name="description" content="Explore all DevMind features — code generation, PR review, Hinglish support, on-premise deployment, and more.">
+<link rel="stylesheet" href="/styles/global.css">
+<style>
+.features-hero { padding: 160px 0 80px; text-align: center; position: relative; overflow: hidden; }
+.features-hero h1 { font-size: clamp(48px,6vw,72px); letter-spacing:-2.5px; margin-bottom:20px; }
+.features-hero p { font-size:18px; color:var(--text-muted); max-width:560px; margin:0 auto 48px; }
+.features-hero .hero-actions { display:flex; gap:16px; justify-content:center; }
+
+.filter-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:48px; }
+.filter-tab { padding:8px 18px; border-radius:8px; font-family:var(--mono); font-size:12px; letter-spacing:1px; border:1px solid var(--border); color:var(--text-muted); cursor:none; transition:all 0.2s; }
+.filter-tab:hover, .filter-tab.active { background:var(--purple-dim); border-color:var(--border-hover); color:var(--purple-light); }
+
+.all-features { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.feat-full-card {
+  background:var(--bg2); border:1px solid var(--border); border-radius:20px;
+  padding:36px; transition:all 0.3s; position:relative; overflow:hidden;
+}
+.feat-full-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--purple), var(--teal)); opacity:0; transition:opacity 0.3s; }
+.feat-full-card:hover { border-color:var(--border-hover); transform:translateY(-4px); box-shadow:0 20px 50px rgba(124,92,252,0.12); }
+.feat-full-card:hover::before { opacity:1; }
+.feat-full-icon { font-size:40px; margin-bottom:20px; display:block; }
+.feat-full-badge { display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; padding:3px 10px; border-radius:100px; margin-bottom:14px; }
+.feat-full-card h3 { font-size:22px; margin-bottom:12px; letter-spacing:-0.5px; }
+.feat-full-card p { font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:20px; }
+.feat-bullets { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.feat-bullets li { font-size:13px; color:var(--text-muted); display:flex; gap:8px; align-items:flex-start; }
+.feat-bullets li::before { content:'✓'; color:var(--teal); flex-shrink:0; font-weight:700; }
+
+.comparison-table { width:100%; border-collapse:collapse; margin-top:48px; }
+.comparison-table th { text-align:left; padding:14px 20px; font-size:13px; font-family:var(--mono); letter-spacing:1px; color:var(--text-muted); border-bottom:1px solid var(--border); }
+.comparison-table th.highlight { color:var(--purple-light); }
+.comparison-table td { padding:14px 20px; font-size:14px; color:var(--text-muted); border-bottom:1px solid rgba(255,255,255,0.04); }
+.comparison-table td.highlight { background:rgba(124,92,252,0.05); }
+.comparison-table tr:hover td { background:rgba(255,255,255,0.02); }
+.comparison-table tr:hover td.highlight { background:rgba(124,92,252,0.08); }
+.check { color:var(--teal); font-weight:700; } .cross { color:var(--text-muted); opacity:0.3; }
+
+@media(max-width:900px){ .all-features{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav id="navbar">
+  <a href="/" class="nav-logo">DevMind</a>
+  <div class="nav-links">
+    <a href="/features" class="active">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/about">About</a><a href="/contact">Contact</a>
+    <a href="/#waitlist" class="nav-cta">Get Early Access →</a>
+  </div>
+  <button class="nav-mobile-btn" id="mobileBtn">☰</button>
+</nav>
+<div class="nav-mobile-menu" id="mobileMenu">
+  <button class="nav-mobile-close" id="mobileClose">✕</button>
+  <a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/about">About</a><a href="/contact">Contact</a>
+</div>
+
+<div class="features-hero">
+  <div class="orb-bg">
+    <div class="orb orb-purple" style="width:400px;height:400px;top:-80px;right:-80px;opacity:0.25;"></div>
+    <div class="orb orb-teal" style="width:300px;height:300px;bottom:-60px;left:-60px;opacity:0.2;animation-delay:-4s;"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:2;">
+    <span class="badge badge-purple" style="margin-bottom:24px;display:inline-block;">9 Core Features</span>
+    <h1>Built for how <span style="background:linear-gradient(135deg,var(--purple-light),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Indian developers</span> work</h1>
+    <p>Every feature designed with Indian codebases, pricing, and workflows in mind.</p>
+    <div class="hero-actions">
+      <a href="/#waitlist" class="btn btn-primary">Get Early Access</a>
+      <a href="/pricing" class="btn btn-secondary">View Pricing</a>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" data-filter="all">All Features</button>
+      <button class="filter-tab" data-filter="Core AI">Core AI</button>
+      <button class="filter-tab" data-filter="India-first">India-first</button>
+      <button class="filter-tab" data-filter="Enterprise">Enterprise</button>
+      <button class="filter-tab" data-filter="Integrations">Integrations</button>
+    </div>
+
+    <div class="all-features" id="allFeatures">
+      <div class="feat-full-card reveal" data-tag="Core AI">
+        <span class="feat-full-icon">⚡</span>
+        <span class="feat-full-badge badge-purple">Core AI</span>
+        <h3>Code Generation</h3>
+        <p>Write entire features, components, functions, or modules from a plain language prompt. DevMind understands your existing codebase for context-aware suggestions.</p>
+        <ul class="feat-bullets">
+          <li>Supports 30+ languages and frameworks</li>
+          <li>Context-aware from your open files</li>
+          <li>Inline suggestions as you type</li>
+          <li>Full function and class generation</li>
+        </ul>
+      </div>
+      <div class="feat-full-card reveal" data-tag="Core AI">
+        <span class="feat-full-icon">🔍</span>
+        <span class="feat-full-badge badge-purple">Core AI</span>
+        <h3>PR Review Bot</h3>
+        <p>Automatically reviews every pull request before it merges. Catches bugs, security vulnerabilities, performance issues, and style violations that humans miss.</p>
+        <ul class="feat-bullets">
+          <li>Security vulnerability detection</li>
+          <li>Performance antipattern flagging</li>
+          <li>Test coverage analysis</li>
+          <li>GitHub & GitLab integration</li>
+        </ul>
+      </div>
+      <div class="feat-full-card reveal" data-tag="Core AI">
+        <span class="feat-full-icon">📚</span>
+        <span class="feat-full-badge badge-purple">Core AI</span>
+        <h3>Codebase Explainer</h3>
+        <p>Ask any question about your codebase and get a clear, plain-language answer. New team members ramp up in days instead of months.</p>
+        <ul class="feat-bullets">
+          <li>"How does auth work in this app?"</li>
+          <li>Architecture diagram generation</li>
+          <li>Dependency mapping</li>
+          <li>Documentation auto-generation</li>
+        </ul>
+      </div>
+      <div class="feat-full-card reveal" data-tag="Core AI">
+        <span class="feat-full-icon">🧪</span>
+        <span class="feat-full-badge badge-purple">Core AI</span>
+        <h3>Test Generator</h3>
+        <p>Generate comprehensive test suites for any function or module automatically. Covers happy paths, edge cases, and failure scenarios.</p>
+        <ul class="feat-bullets">
+          <li>Jest, Mocha, PyTest, JUnit support</li>
+          <li>Edge case discovery</li>
+          <li>Mocking and stubbing</li>
+          <li>Coverage report integration</li>
+        </ul>
+      </div>
+      <div class="feat-full-card reveal" data-tag="India-first">
+        <span class="feat-full-icon">🏛️</span>
+        <span class="feat-full-badge badge-teal">India-first</span>
+        <h3>Legacy Migration</h3>
+        <p>Convert decade-old PHP, Java Spring, and COBOL codebases to modern frameworks. India's enterprises are sitting on millions of lines of legacy code — DevMind migrates it safely.</p>
+        <ul class="feat-bullets">
+          <li>PHP → Laravel / Symfony</li>
+          <li>Java EE → Spring Boot</li>
+          <li>COBOL → Java/Python</li>
+          <li>Migration progress tracking</li>
+        </ul>
+      </div>
+      <div class="feat-full-card reveal" data-tag="India-first">
+        <span class="feat-full-icon">🗣️</span>
+        <span class="feat-full-badge badge-teal">India-first</span>
+        <h3>Hinglish Support</h3>
+        <p>The first AI coding tool that genuinely understands how Indian developers communicate. Prompt in Hindi, English, or the natural Hinglish mix — DevMind handles it all.</p>
+        <ul class="feat-bullets">
+          <li>Full Hindi language support</li>
+          <li>Hinglish natural language understanding</li>
+          <li>Hindi documentation generation</li>
+          <li>Regional language code comments</li>
+        </ul>
+      </div>
+      <div class="feat-full-card reveal" data-tag="India-first">
+        <span class="feat-full-icon">🇮🇳</span>
+        <span class="feat-full-badge badge-teal">India-first</span>
+        <h3>Indian API Knowledge</h3>
+        <p>Deep native knowledge of Indian payment gateways, tax APIs, and compliance requirements that Western AI tools completely miss.</p>
+        <ul class="feat-bullets">
+          <li>Razorpay, PayU, CCAvenue</li>
+          <li>GST calculation & invoicing</li>
+          <li>Aadhaar & DigiLocker integration</li>
+          <li>UPI & NEFT flow generation</li>
+        </ul>
+      </div>
+      <div class="feat-full-card reveal" data-tag="Enterprise">
+        <span class="feat-full-icon">🔒</span>
+        <span class="feat-full-badge badge-amber">Enterprise</span>
+        <h3>On-Premise Deployment</h3>
+        <p>Full on-premise deployment for banks, NBFC, government tech, and regulated industries. Your source code never leaves your servers. RBI and SEBI compliant.</p>
+        <ul class="feat-bullets">
+          <li>Air-gapped deployment option</li>
+          <li>Docker & Kubernetes ready</li>
+          <li>SOC2 Type II certified</li>
+          <li>Audit logs for all AI interactions</li>
+        </ul>
+      </div>
+      <div class="feat-full-card reveal" data-tag="Integrations">
+        <span class="feat-full-icon">🔌</span>
+        <span class="feat-full-badge badge-purple">Integrations</span>
+        <h3>Works Everywhere</h3>
+        <p>Native plugins for every tool your team already uses. Zero switching cost. Zero learning curve. Just install and start shipping faster.</p>
+        <ul class="feat-bullets">
+          <li>VS Code + JetBrains plugins</li>
+          <li>GitHub / GitLab / Bitbucket</li>
+          <li>Jira & Linear ticket-to-code</li>
+          <li>Slack notifications & summaries</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="section" style="background:var(--bg2);max-width:100%;">
+  <div class="container">
+    <div class="section-tag">Competitive comparison</div>
+    <h2 class="section-title reveal">DevMind vs the alternatives</h2>
+    <table class="comparison-table reveal">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="highlight">DevMind</th>
+          <th>GitHub Copilot</th>
+          <th>Cursor</th>
+          <th>Codeium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>INR Pricing</td><td class="highlight"><span class="check">✓</span> ₹499/mo</td><td>✗ $19/mo USD</td><td>✗ $20/mo USD</td><td><span class="check">✓</span> Free tier</td></tr>
+        <tr><td>Hinglish / Hindi Support</td><td class="highlight"><span class="check">✓</span> Native</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Indian API Knowledge</td><td class="highlight"><span class="check">✓</span> Deep</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>On-Premise (RBI compliant)</td><td class="highlight"><span class="check">✓</span> Yes</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td>Partial</td></tr>
+        <tr><td>Legacy PHP / COBOL Migration</td><td class="highlight"><span class="check">✓</span> Yes</td><td>Limited</td><td>Limited</td><td><span class="cross">✗</span></td></tr>
+        <tr><td>PR Auto-Review Bot</td><td class="highlight"><span class="check">✓</span> Yes</td><td>Limited</td><td><span class="check">✓</span> Yes</td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Data stored in India</td><td class="highlight"><span class="check">✓</span> AWS Mumbai</td><td><span class="cross">✗</span> US servers</td><td><span class="cross">✗</span> US servers</td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Custom codebase fine-tuning</td><td class="highlight"><span class="check">✓</span> Enterprise</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" style="text-align:center;">
+  <div class="container">
+    <h2 class="section-title reveal">Ready to ship 2× faster?</h2>
+    <p class="section-sub reveal" style="margin:0 auto 40px;">Join 2,400+ Indian developers already on the waitlist.</p>
+    <a href="/#waitlist" class="btn btn-primary btn-lg reveal">Get Early Access →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="footer-logo">DevMind</span><p>India's AI coding agent for 5.8 million developers.</p></div>
+      <div class="footer-col"><h4>Product</h4><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 <span class="accent">DevMind</span>. Built in India 🇮🇳</p><p>Privacy · Terms</p></div>
+  </div>
+</footer>
+
+<script src="/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.feat-full-card').forEach(card => {
+        card.style.display = (filter === 'all' || card.dataset.tag === filter) ? '' : 'none';
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>

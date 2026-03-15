@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevMind — AI Coding Agent for India</title>
+<meta name="description" content="DevMind is India's AI coding agent. Write, review, debug, and ship code in Hindi or English. Starting at ₹499/month.">
+<meta property="og:title" content="DevMind — AI Coding Agent for India">
+<meta property="og:description" content="Write, review, debug, and ship code with AI. Built for Indian developers. Starting at ₹499/month.">
+<meta name="theme-color" content="#7c5cfc">
+<link rel="stylesheet" href="/styles/global.css">
+<style>
+/* ── HERO ─────────────────────────────────────────── */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 130px 24px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background-image: linear-gradient(rgba(124,92,252,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,92,252,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent);
+}
+.hero-content { position: relative; z-index: 2; max-width: 860px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(124,92,252,0.12); border: 1px solid rgba(124,92,252,0.3);
+  padding: 6px 16px; border-radius: 100px;
+  font-family: var(--mono); font-size: 12px; color: var(--purple-light);
+  margin-bottom: 36px; letter-spacing: 0.5px;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-badge .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+.hero h1 {
+  font-size: clamp(56px, 9vw, 100px); letter-spacing: -4px; margin-bottom: 28px;
+  animation: fadeUp 0.6s 0.1s ease both; line-height: 0.95;
+}
+.hero h1 .gradient-text { background: linear-gradient(135deg, var(--purple-light), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-sub { font-size: 18px; font-weight: 300; color: var(--text-mid); max-width: 560px; margin: 0 auto 48px; animation: fadeUp 0.6s 0.2s ease both; }
+.hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+.hero-stats {
+  display: flex; gap: 48px; justify-content: center;
+  margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border);
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.hero-stat .num { font-family: var(--display); font-size: 34px; font-weight: 800; color: var(--text); }
+.hero-stat .num .accent { color: var(--purple-light); }
+.hero-stat .lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.5px; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+/* ── LOGO BAR ─────────────────────────────────────── */
+.logo-bar { padding: 48px 0; border-bottom: 1px solid var(--border); }
+.logo-bar-inner { display: flex; align-items: center; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.logo-bar-label { font-family: var(--mono); font-size: 12px; color: var(--text-muted); letter-spacing: 1px; white-space: nowrap; }
+.logo-item {
+  padding: 10px 20px; border: 1px solid var(--border); border-radius: 8px;
+  font-family: var(--mono); font-size: 13px; color: var(--text-muted);
+  transition: border-color 0.2s, color 0.2s;
+}
+.logo-item:hover { border-color: var(--border-hover); color: var(--text); }
+
+/* ── FEATURES PREVIEW ─────────────────────────────── */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feat-card { position: relative; overflow: hidden; }
+.feat-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--purple-dim), transparent); opacity: 0; transition: opacity 0.3s; }
+.feat-card:hover::before { opacity: 1; }
+.feat-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--purple-dim); border: 1px solid rgba(124,92,252,0.25); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 18px; }
+.feat-tag { font-family: var(--mono); font-size: 10px; color: var(--purple-light); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.feat-card h3 { font-size: 18px; margin-bottom: 10px; }
+.feat-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; position: relative; }
+
+/* ── DEMO SECTION ─────────────────────────────────── */
+.demo-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+.demo-points { display: flex; flex-direction: column; gap: 16px; }
+.demo-point { display: flex; gap: 16px; align-items: flex-start; padding: 18px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--border); transition: border-color 0.2s; }
+.demo-point:hover { border-color: var(--border-hover); }
+.demo-num { font-family: var(--mono); font-size: 12px; color: var(--purple-light); background: var(--purple-dim); border: 1px solid rgba(124,92,252,0.2); border-radius: 6px; padding: 4px 8px; flex-shrink: 0; }
+.demo-point h4 { font-size: 15px; margin-bottom: 4px; }
+.demo-point p { font-size: 13px; color: var(--text-muted); }
+.code-badge { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--teal); background: rgba(0,212,180,0.1); border: 1px solid rgba(0,212,180,0.2); padding: 2px 8px; border-radius: 4px; }
+.prompt-block { background: rgba(124,92,252,0.08); border-left: 2px solid var(--purple); padding: 12px 14px; margin: 10px 0; border-radius: 0 8px 8px 0; }
+.prompt-label { font-size: 10px; color: var(--purple-light); letter-spacing: 1px; margin-bottom: 4px; }
+.prompt-text { color: var(--text-mid); font-size: 13px; }
+.response-block { background: rgba(0,212,180,0.05); border-left: 2px solid var(--teal); padding: 12px 14px; margin: 8px 0; border-radius: 0 8px 8px 0; }
+.response-label { font-size: 10px; color: var(--teal); letter-spacing: 1px; margin-bottom: 4px; }
+
+/* ── MARKET NUMBERS ───────────────────────────────── */
+.market-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.market-card { border-radius: 20px; padding: 40px 32px; text-align: center; position: relative; overflow: hidden; }
+.market-card.m-tam { background: rgba(124,92,252,0.08); border: 1px solid rgba(124,92,252,0.2); }
+.market-card.m-sam { background: rgba(0,212,180,0.06); border: 1px solid rgba(0,212,180,0.2); }
+.market-card.m-som { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.2); }
+.market-card .mtype { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 16px; }
+.market-card .mfig { font-family: var(--display); font-size: 52px; font-weight: 800; line-height: 1; margin-bottom: 8px; }
+.m-tam .mfig { color: var(--purple-light); }
+.m-sam .mfig { color: var(--teal); }
+.m-som .mfig { color: var(--amber); }
+.market-card p { font-size: 13px; color: var(--text-muted); }
+
+/* ── TESTIMONIALS ─────────────────────────────────── */
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.testi-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 28px; transition: border-color 0.3s; }
+.testi-card:hover { border-color: var(--border-hover); }
+.testi-stars { color: var(--amber); font-size: 14px; letter-spacing: 2px; margin-bottom: 14px; }
+.testi-text { font-size: 15px; color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--teal)); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 16px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.testi-name { font-family: var(--display); font-size: 14px; font-weight: 700; }
+.testi-role { font-size: 12px; color: var(--text-muted); }
+
+/* ── WAITLIST CTA ─────────────────────────────────── */
+#waitlist { background: linear-gradient(135deg, rgba(124,92,252,0.08), rgba(0,212,180,0.04)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.waitlist-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+.waitlist-inner h2 { font-size: clamp(36px, 5vw, 56px); letter-spacing: -2px; margin-bottom: 16px; }
+.waitlist-inner p { font-size: 17px; color: var(--text-muted); margin-bottom: 40px; }
+.waitlist-form { display: flex; gap: 12px; margin-bottom: 16px; }
+.waitlist-form input { flex: 1; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; color: var(--text); font-family: var(--sans); font-size: 15px; outline: none; transition: border-color 0.2s; }
+.waitlist-form input:focus { border-color: var(--border-hover); }
+.waitlist-form input::placeholder { color: var(--text-muted); }
+.waitlist-note { font-size: 13px; color: var(--text-muted); }
+.waitlist-count { font-family: var(--display); font-size: 13px; color: var(--teal); margin-top: 8px; }
+
+@media(max-width:900px){
+  .hero-stats{gap:24px; flex-wrap:wrap;}
+  .features-grid,.testi-grid,.market-row{grid-template-columns:1fr;}
+  .demo-wrap{grid-template-columns:1fr;}
+  .waitlist-form{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="navbar">
+  <a href="/" class="nav-logo">DevMind</a>
+  <div class="nav-links">
+    <a href="/features">Features</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/docs">Docs</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="#waitlist" class="nav-cta">Get Early Access →</a>
+  </div>
+  <button class="nav-mobile-btn" id="mobileBtn">☰</button>
+</nav>
+<div class="nav-mobile-menu" id="mobileMenu">
+  <button class="nav-mobile-close" id="mobileClose">✕</button>
+  <a href="/features">Features</a>
+  <a href="/pricing">Pricing</a>
+  <a href="/docs">Docs</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+  <a href="#waitlist" class="btn btn-primary">Get Early Access</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="orb-bg">
+    <div class="orb orb-purple" style="width:500px;height:500px;top:-100px;left:-100px;"></div>
+    <div class="orb orb-teal" style="width:400px;height:400px;bottom:-50px;right:-80px;animation-delay:-3s;"></div>
+    <div class="orb orb-pink" style="width:300px;height:300px;top:40%;left:55%;animation-delay:-5s;"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      Now in early access · India's first AI coding agent
+    </div>
+    <h1>Code Smarter.<br><span class="gradient-text">Ship Faster.</span></h1>
+    <p class="hero-sub">The AI engineering partner built for Indian developers. Write, review, debug and ship code in Hindi or English. Starting at ₹499/month.</p>
+    <div class="hero-actions">
+      <a href="#waitlist" class="btn btn-primary btn-lg">Start Free Trial <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-left:4px"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="/features" class="btn btn-secondary btn-lg">See all features</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5.8<span class="accent">M</span></div><div class="lbl">Indian Developers</div></div>
+      <div class="hero-stat"><div class="num">₹<span id="heroPrice">499</span></div><div class="lbl">Starting Price/mo</div></div>
+      <div class="hero-stat"><div class="num">4<span class="accent">×</span></div><div class="lbl">Cheaper than Copilot</div></div>
+      <div class="hero-stat"><div class="num">2<span class="accent">hrs</span></div><div class="lbl">Saved Per Dev/Day</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item">VS Code Extension <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">Hinglish Prompts <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">PR Auto-Review <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">Legacy Code Migration <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">On-Premise Deploy <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">INR Pricing <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">Data on Indian Servers <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">JetBrains Plugin <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">Auto Test Generation <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">Custom Fine-Tuning <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">VS Code Extension <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">Hinglish Prompts <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">PR Auto-Review <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">Legacy Code Migration <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">On-Premise Deploy <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">INR Pricing <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">Data on Indian Servers <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">JetBrains Plugin <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">Auto Test Generation <span class="marquee-sep">·</span></div>
+    <div class="marquee-item">Custom Fine-Tuning <span class="marquee-sep">·</span></div>
+  </div>
+</div>
+
+<!-- TRUSTED BY -->
+<div class="logo-bar">
+  <div class="container">
+    <div class="logo-bar-inner">
+      <span class="logo-bar-label">WORKS WITH</span>
+      <div class="logo-item">VS Code</div>
+      <div class="logo-item">JetBrains</div>
+      <div class="logo-item">GitHub</div>
+      <div class="logo-item">GitLab</div>
+      <div class="logo-item">Jira</div>
+      <div class="logo-item">Slack</div>
+      <div class="logo-item">Razorpay</div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES PREVIEW -->
+<div class="section">
+  <div class="container">
+    <div class="section-tag">What we do</div>
+    <h2 class="section-title reveal">Everything a senior engineer does<br>— at AI speed</h2>
+    <p class="section-sub reveal">From writing the first line to reviewing PRs to migrating a decade-old PHP monolith.</p>
+    <div class="features-grid" id="featuresGrid">
+      <!-- Loaded dynamically -->
+      <div class="feat-card card reveal"><div class="feat-icon">⚡</div><div class="feat-tag">Core AI</div><h3>Code Generation</h3><p>Write entire features from plain English or Hinglish prompts. Works with any language or framework.</p></div>
+      <div class="feat-card card reveal"><div class="feat-icon">🔍</div><div class="feat-tag">Core AI</div><h3>PR Review Bot</h3><p>Auto-reviews every pull request. Flags bugs, security issues, and violations before merge.</p></div>
+      <div class="feat-card card reveal"><div class="feat-icon">📚</div><div class="feat-tag">Core AI</div><h3>Codebase Explainer</h3><p>New team member? DevMind explains any codebase in plain language in minutes.</p></div>
+      <div class="feat-card card reveal"><div class="feat-icon">🧪</div><div class="feat-tag">Core AI</div><h3>Test Generator</h3><p>Generates unit tests, integration tests, and edge cases automatically.</p></div>
+      <div class="feat-card card reveal"><div class="feat-icon">🏛️</div><div class="feat-tag">India-first</div><h3>Legacy Migration</h3><p>Convert old PHP, Java, and COBOL to modern frameworks. Critical for Indian enterprises.</p></div>
+      <div class="feat-card card reveal"><div class="feat-icon">🗣️</div><div class="feat-tag">India-first</div><h3>Hinglish Support</h3><p>Prompt in Hindi, English, or Hinglish. DevMind understands how Indian developers think.</p></div>
+    </div>
+    <div style="text-align:center; margin-top:40px;">
+      <a href="/features" class="btn btn-secondary">View all 9 features →</a>
+    </div>
+  </div>
+</div>
+
+<!-- DEMO -->
+<div class="section" style="background:var(--bg2); max-width:100%;">
+  <div class="container">
+    <div class="demo-wrap">
+      <div>
+        <div class="section-tag">How it works</div>
+        <h2 class="section-title reveal">Just describe it.<br>DevMind builds it.</h2>
+        <p class="section-sub reveal" style="margin-bottom:32px;">Type in English, Hindi, or Hinglish. Get production-ready code instantly.</p>
+        <div class="demo-points">
+          <div class="demo-point reveal"><span class="demo-num">01</span><div><h4>Describe what you need</h4><p>Plain language — English, Hindi, or Hinglish. DevMind understands your codebase context.</p></div></div>
+          <div class="demo-point reveal"><span class="demo-num">02</span><div><h4>Review and refine</h4><p>Get instant code with explanations. Ask follow-up questions or request changes.</p></div></div>
+          <div class="demo-point reveal"><span class="demo-num">03</span><div><h4>Ship with confidence</h4><p>DevMind auto-reviews your PR, catches edge cases, and flags security issues.</p></div></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="code-window">
+          <div class="code-titlebar">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-file">payment-service.js</span>
+            <span class="code-badge">● LIVE</span>
+          </div>
+          <div class="code-body">
+            <div class="prompt-block">
+              <div class="prompt-label">YOU · Hinglish</div>
+              <div class="prompt-text" id="demoPrompt">Ek Razorpay payment function banao jisme retry logic ho</div>
+            </div>
+            <div style="color:var(--text-muted); font-size:12px; margin: 8px 0 4px;"><span class="ln">1</span> <span class="kw">async function</span> <span class="fn">processPayment</span>(<span class="var">orderId</span>, <span class="var">amount</span>) {</div>
+            <div style="color:var(--text-muted); font-size:12px;"><span class="ln">2</span> &nbsp; <span class="kw">const</span> <span class="var">MAX_RETRIES</span> <span class="op">=</span> <span class="str">3</span>;</div>
+            <div style="color:var(--text-muted); font-size:12px;"><span class="ln">3</span> &nbsp; <span class="kw">let</span> <span class="var">attempt</span> <span class="op">=</span> <span class="str">0</span>;</div>
+            <div style="color:var(--text-muted); font-size:12px;"><span class="ln">4</span> &nbsp; <span class="kw">while</span> (<span class="var">attempt</span> <span class="op">&lt;</span> <span class="var">MAX_RETRIES</span>) {</div>
+            <div style="color:var(--text-muted); font-size:12px;"><span class="ln">5</span> &nbsp; &nbsp; <span class="kw">const</span> <span class="var">res</span> <span class="op">=</span> <span class="kw">await</span> <span class="fn">razorpay</span>.<span class="fn">createOrder</span>({ <span class="var">amount</span>, <span class="var">currency</span>: <span class="str">"INR"</span> });</div>
+            <div style="color:var(--text-muted); font-size:12px;"><span class="ln">6</span> &nbsp; &nbsp; <span class="kw">await</span> <span class="fn">db</span>.<span class="fn">payments</span>.<span class="fn">log</span>({ <span class="var">orderId</span>, <span class="var">status</span>: <span class="str">"success"</span> });</div>
+            <div style="color:var(--text-muted); font-size:12px;"><span class="ln">7</span> &nbsp; &nbsp; <span class="kw">return</span> <span class="var">res</span>;</div>
+            <div style="color:var(--text-muted); font-size:12px;"><span class="ln">8</span> &nbsp; }</div>
+            <div style="color:var(--text-muted); font-size:12px;"><span class="ln">9</span> }</div>
+            <div class="response-block">
+              <div class="response-label">DEVMIND</div>
+              <div class="prompt-text">Done! Added exponential backoff + DB logging. Want unit tests? <span class="typing-cursor"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARKET -->
+<div class="section">
+  <div class="container">
+    <div class="section-tag">Market opportunity</div>
+    <h2 class="section-title reveal">The biggest untapped developer<br>market on earth</h2>
+    <p class="section-sub reveal">5.8M Indian developers. AI tools with near-zero penetration. An open goal.</p>
+    <div class="market-row">
+      <div class="market-card m-tam reveal"><div class="mtype">TAM</div><div class="mfig">$4.2B</div><p>Global AI developer tools market by 2027</p></div>
+      <div class="market-card m-sam reveal"><div class="mtype">SAM</div><div class="mfig">$420M</div><p>India's addressable developer tool spend</p></div>
+      <div class="market-card m-som reveal"><div class="mtype">SOM</div><div class="mfig">$42M</div><p>3-year capture with 10% India market share</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section" style="background:var(--bg2); max-width:100%;">
+  <div class="container">
+    <div class="section-tag">Social proof</div>
+    <h2 class="section-title reveal">What Indian developers are saying</h2>
+    <div class="testi-grid" style="margin-top:48px;">
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><p class="testi-text">"Finally a tool that understands Indian enterprise stacks. Our PHP to Laravel migration that would've taken 3 months was done in 3 weeks."</p><div class="testi-author"><div class="testi-avatar">R</div><div><div class="testi-name">Rahul Sharma</div><div class="testi-role">CTO, FinEdge Technologies, Bangalore</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><p class="testi-text">"The Hinglish prompt support is a game changer. I describe what I want in the way I actually think. Code quality is excellent."</p><div class="testi-author"><div class="testi-avatar">P</div><div><div class="testi-name">Priya Nair</div><div class="testi-role">Senior Developer, Swiggy, Mumbai</div></div></div></div>
+      <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><p class="testi-text">"Copilot kept suggesting USD payment integrations. DevMind knows Razorpay, UPI, and GST out of the box. This was built for us."</p><div class="testi-author"><div class="testi-avatar">A</div><div><div class="testi-name">Arjun Mehta</div><div class="testi-role">Founder, Kirana Digital, Delhi</div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WAITLIST CTA -->
+<div class="section" id="waitlist">
+  <div class="container">
+    <div class="waitlist-inner">
+      <h2 class="reveal">Join <span style="color:var(--teal)" data-waitlist-count id="waitlistCount">2,400</span>+ developers on the waitlist</h2>
+      <p class="reveal">Free 3-month access for the first 500 signups. No credit card required.</p>
+      <form class="waitlist-form reveal" id="waitlistForm">
+        <input type="email" name="email" placeholder="yourname@company.com" required>
+        <button type="submit" class="btn btn-primary">Get Early Access</button>
+      </form>
+      <p class="waitlist-note reveal">No spam · Unsubscribe anytime · Data stored in India 🇮🇳</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="footer-logo">DevMind</span><p>India's AI coding agent. Built for 5.8 million developers who deserve tools as good as their talent.</p></div>
+      <div class="footer-col"><h4>Product</h4><a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Documentation</a><a href="/docs#changelog">Changelog</a></div>
+      <div class="footer-col"><h4>Developers</h4><a href="/docs">API Reference</a><a href="/docs#vscode">VS Code Plugin</a><a href="/docs#jetbrains">JetBrains Plugin</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a><a href="/contact#enterprise">Enterprise Sales</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 <span class="accent">DevMind</span>. Built in India 🇮🇳</p><p>Privacy · Terms · Security</p></div>
+  </div>
+</footer>
+
+<script src="/js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initWaitlistForm('waitlistForm');
+
+    // Typewriter
+    const prompts = [
+      "Ek Razorpay payment function banao jisme retry logic ho",
+      "Write a JWT auth middleware for Express",
+      "Purana PHP code ko Laravel mein convert karo",
+      "Add input validation to all API endpoints",
+      "GST calculation function for Indian invoices banao"
+    ];
+    let ci = 0, ch = 0, typing = true;
+    const el = document.getElementById('demoPrompt');
+    if (el) setInterval(() => {
+      if (typing) {
+        if (ch < prompts[ci].length) el.textContent = prompts[ci].substring(0, ++ch);
+        else { typing = false; }
+      } else {
+        if (ch > 0) el.textContent = prompts[ci].substring(0, --ch);
+        else { ci = (ci + 1) % prompts.length; typing = true; }
+      }
+    }, 55);
+  });
+</script>
+</body>
+</html>

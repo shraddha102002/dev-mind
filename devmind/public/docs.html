@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — DevMind</title>
+<link rel="stylesheet" href="/styles/global.css">
+<style>
+.docs-layout { display:grid; grid-template-columns:260px 1fr; gap:0; min-height:100vh; padding-top:65px; }
+.docs-sidebar { position:sticky; top:65px; height:calc(100vh - 65px); overflow-y:auto; background:var(--bg2); border-right:1px solid var(--border); padding:32px 24px; }
+.docs-sidebar::-webkit-scrollbar { width:4px; }
+.docs-sidebar::-webkit-scrollbar-track { background:transparent; }
+.docs-sidebar::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+.sidebar-section { margin-bottom:32px; }
+.sidebar-section h4 { font-family:var(--mono); font-size:11px; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; margin-bottom:12px; }
+.sidebar-link { display:block; padding:7px 12px; border-radius:8px; font-size:14px; color:var(--text-muted); transition:all 0.2s; margin-bottom:2px; }
+.sidebar-link:hover { color:var(--text); background:rgba(255,255,255,0.04); }
+.sidebar-link.active { color:var(--purple-light); background:var(--purple-dim); }
+.sidebar-link.sub { padding-left:28px; font-size:13px; }
+
+.docs-content { padding:48px 60px 80px; max-width:860px; }
+.docs-section { margin-bottom:64px; scroll-margin-top:90px; }
+.docs-section h2 { font-size:32px; letter-spacing:-1px; margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.docs-section h3 { font-size:20px; margin:32px 0 12px; }
+.docs-section p { font-size:15px; color:var(--text-muted); line-height:1.8; margin-bottom:16px; }
+.docs-section ul { list-style:none; margin-bottom:16px; }
+.docs-section ul li { font-size:15px; color:var(--text-muted); padding:6px 0; display:flex; gap:10px; }
+.docs-section ul li::before { content:'→'; color:var(--purple-light); flex-shrink:0; }
+
+.code-block { background:#0d0d18; border:1px solid var(--border); border-radius:12px; overflow:hidden; margin:20px 0; }
+.code-block-header { background:var(--bg3); padding:10px 16px; display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:12px; color:var(--text-muted); border-bottom:1px solid var(--border); }
+.code-block-copy { background:none; border:none; color:var(--text-muted); cursor:none; font-size:12px; font-family:var(--mono); padding:3px 8px; border-radius:4px; transition:all 0.2s; }
+.code-block-copy:hover { background:var(--surface); color:var(--text); }
+.code-block pre { padding:20px; font-family:var(--mono); font-size:13px; line-height:1.8; overflow-x:auto; }
+.code-block pre code { color:var(--text-mid); }
+
+.callout { padding:18px 20px; border-radius:10px; margin:20px 0; display:flex; gap:12px; font-size:14px; line-height:1.6; }
+.callout-info { background:rgba(124,92,252,0.08); border:1px solid rgba(124,92,252,0.2); color:var(--purple-light); }
+.callout-tip { background:rgba(0,212,180,0.08); border:1px solid rgba(0,212,180,0.2); color:var(--teal); }
+.callout-warning { background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.2); color:var(--amber); }
+.callout-icon { flex-shrink:0; font-size:18px; }
+
+.steps-list { display:flex; flex-direction:column; gap:16px; margin:20px 0; }
+.step { display:flex; gap:16px; }
+.step-num { width:28px; height:28px; border-radius:50%; background:var(--purple-dim); border:1px solid rgba(124,92,252,0.3); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:12px; color:var(--purple-light); flex-shrink:0; }
+.step-content h4 { font-size:15px; margin-bottom:4px; }
+.step-content p { font-size:14px; color:var(--text-muted); margin:0; }
+
+#roadmap .roadmap-item { display:flex; gap:20px; margin-bottom:24px; padding:20px; background:var(--bg2); border:1px solid var(--border); border-radius:12px; }
+.roadmap-status { flex-shrink:0; }
+.roadmap-status .status-badge { font-family:var(--mono); font-size:10px; letter-spacing:1px; padding:4px 10px; border-radius:100px; }
+.status-done { background:rgba(0,212,180,0.1); color:var(--teal); border:1px solid rgba(0,212,180,0.2); }
+.status-progress { background:var(--purple-dim); color:var(--purple-light); border:1px solid rgba(124,92,252,0.2); }
+.status-planned { background:rgba(255,255,255,0.04); color:var(--text-muted); border:1px solid var(--border); }
+
+@media(max-width:900px){ .docs-layout{grid-template-columns:1fr;} .docs-sidebar{display:none;} .docs-content{padding:32px 24px;} }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav id="navbar">
+  <a href="/" class="nav-logo">DevMind</a>
+  <div class="nav-links">
+    <a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/docs" class="active">Docs</a><a href="/about">About</a><a href="/contact">Contact</a>
+    <a href="/#waitlist" class="nav-cta">Get Early Access →</a>
+  </div>
+  <button class="nav-mobile-btn" id="mobileBtn">☰</button>
+</nav>
+<div class="nav-mobile-menu" id="mobileMenu">
+  <button class="nav-mobile-close" id="mobileClose">✕</button>
+  <a href="/features">Features</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/about">About</a><a href="/contact">Contact</a>
+</div>
+
+<div class="docs-layout">
+  <!-- SIDEBAR -->
+  <div class="docs-sidebar">
+    <div class="sidebar-section">
+      <h4>Getting Started</h4>
+      <a href="#quickstart" class="sidebar-link active">Quick Start</a>
+      <a href="#install" class="sidebar-link">Installation</a>
+      <a href="#vscode" class="sidebar-link sub">VS Code</a>
+      <a href="#jetbrains" class="sidebar-link sub">JetBrains</a>
+    </div>
+    <div class="sidebar-section">
+      <h4>Core Features</h4>
+      <a href="#codegen" class="sidebar-link">Code Generation</a>
+      <a href="#pr-review" class="sidebar-link">PR Review</a>
+      <a href="#hinglish" class="sidebar-link">Hinglish Prompts</a>
+      <a href="#test-gen" class="sidebar-link">Test Generator</a>
+    </div>
+    <div class="sidebar-section">
+      <h4>Integrations</h4>
+      <a href="#github" class="sidebar-link">GitHub</a>
+      <a href="#gitlab" class="sidebar-link">GitLab</a>
+      <a href="#jira" class="sidebar-link">Jira</a>
+    </div>
+    <div class="sidebar-section">
+      <h4>Enterprise</h4>
+      <a href="#onpremise" class="sidebar-link">On-Premise</a>
+      <a href="#finetuning" class="sidebar-link">Fine-Tuning</a>
+    </div>
+    <div class="sidebar-section">
+      <h4>Reference</h4>
+      <a href="#api" class="sidebar-link">API Reference</a>
+      <a href="#changelog" class="sidebar-link">Changelog</a>
+      <a href="#roadmap" class="sidebar-link">Roadmap</a>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="docs-content">
+
+    <div class="docs-section" id="quickstart">
+      <h2>Quick Start</h2>
+      <p>Get DevMind running in your editor in under 5 minutes. No configuration required to start — just install the plugin and sign in.</p>
+      <div class="callout callout-info"><span class="callout-icon">ℹ</span>DevMind is currently in early access. Sign up at devmind.in to get your access token.</div>
+      <div class="steps-list">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Install the VS Code extension</h4><p>Search "DevMind" in VS Code extensions, or install via the terminal below.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Authenticate with your token</h4><p>Open Command Palette (Ctrl+Shift+P) → DevMind: Sign In → paste your access token.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Start coding</h4><p>Open any file. Press Ctrl+Shift+D to open the DevMind panel. Type your prompt in English or Hindi.</p></div></div>
+      </div>
+    </div>
+
+    <div class="docs-section" id="install">
+      <h2>Installation</h2>
+      <h3 id="vscode">VS Code</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span>Terminal</span><button class="code-block-copy" onclick="copyCode(this)">Copy</button></div>
+        <pre><code>code --install-extension devmind.devmind-vscode</code></pre>
+      </div>
+      <p>Or search for "DevMind" in the VS Code Extension Marketplace. Requires VS Code 1.80+.</p>
+
+      <h3 id="jetbrains">JetBrains (IntelliJ, WebStorm, PyCharm)</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span>Settings → Plugins</span><button class="code-block-copy" onclick="copyCode(this)">Copy</button></div>
+        <pre><code>Settings → Plugins → Marketplace → Search "DevMind" → Install</code></pre>
+      </div>
+      <div class="callout callout-tip"><span class="callout-icon">✓</span>JetBrains plugin requires IDE version 2022.3 or later.</div>
+    </div>
+
+    <div class="docs-section" id="codegen">
+      <h2>Code Generation</h2>
+      <p>DevMind generates code from natural language descriptions. It understands your codebase context — open files, imports, naming conventions — to produce code that fits your project.</p>
+      <h3>Basic usage</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span>Prompt examples</span><button class="code-block-copy" onclick="copyCode(this)">Copy</button></div>
+        <pre><code><span class="cmt">// English</span>
+Write a function to validate Indian mobile numbers (starts with 6-9, 10 digits)
+
+<span class="cmt">// Hinglish</span>
+Ek function banao jo Indian mobile numbers validate kare
+
+<span class="cmt">// Hindi</span>
+एक function लिखो जो Indian mobile numbers validate करे</code></pre>
+      </div>
+      <h3>Generated output</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span>JavaScript</span><button class="code-block-copy" onclick="copyCode(this)">Copy</button></div>
+        <pre><code><span class="kw">function</span> <span class="fn">validateIndianMobile</span>(<span class="var">phone</span>) {
+  <span class="cmt">// Indian mobile: starts with 6-9, exactly 10 digits</span>
+  <span class="kw">const</span> <span class="var">regex</span> <span class="op">=</span> <span class="str">/^[6-9]\d{9}$/</span>;
+  <span class="kw">const</span> <span class="var">cleaned</span> <span class="op">=</span> <span class="var">phone</span>.<span class="fn">replace</span>(<span class="str">/[\s\-\+91]/g</span>, <span class="str">''</span>);
+  <span class="kw">return</span> <span class="var">regex</span>.<span class="fn">test</span>(<span class="var">cleaned</span>);
+}
+
+<span class="cmt">// Examples:</span>
+<span class="fn">validateIndianMobile</span>(<span class="str">'9876543210'</span>);  <span class="cmt">// true</span>
+<span class="fn">validateIndianMobile</span>(<span class="str">'+91 98765 43210'</span>); <span class="cmt">// true</span>
+<span class="fn">validateIndianMobile</span>(<span class="str">'1234567890'</span>);  <span class="cmt">// false</span></code></pre>
+      </div>
+    </div>
+
+    <div class="docs-section" id="hinglish">
+      <h2>Hinglish Prompts</h2>
+      <p>DevMind is the only AI coding tool built to understand Hinglish — the natural mix of Hindi and English that most Indian developers use when thinking and communicating.</p>
+      <div class="callout callout-tip"><span class="callout-icon">✓</span>Hinglish support works best with conversational, natural language. Don't force formal Hindi — write how you actually speak.</div>
+      <h3>Prompt examples</h3>
+      <ul>
+        <li>Razorpay payment gateway integrate karo with webhook support</li>
+        <li>GST calculate karo for different slabs (5%, 12%, 18%, 28%)</li>
+        <li>User authentication banao with OTP via SMS using MSG91</li>
+        <li>Yeh purana PHP code ko Laravel controller mein convert karo</li>
+        <li>Database se last 30 din ke orders fetch karo with pagination</li>
+      </ul>
+    </div>
+
+    <div class="docs-section" id="pr-review">
+      <h2>PR Review Bot</h2>
+      <p>DevMind automatically reviews pull requests when you open or update them. Configure it to run on every PR in your repository.</p>
+      <h3>GitHub setup</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span>.github/workflows/devmind.yml</span><button class="code-block-copy" onclick="copyCode(this)">Copy</button></div>
+        <pre><code><span class="kw">name</span>: DevMind PR Review
+<span class="var">on</span>:
+  pull_request:
+    types: [opened, synchronize]
+
+<span class="var">jobs</span>:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: devmind/pr-review-action@v1
+        with:
+          devmind-token: ${{ secrets.DEVMIND_TOKEN }}
+          review-level: thorough  <span class="cmt"># quick | thorough | deep</span></code></pre>
+      </div>
+    </div>
+
+    <div class="docs-section" id="api">
+      <h2>API Reference</h2>
+      <p>Use the DevMind REST API to integrate AI code generation into your own tools and workflows.</p>
+      <h3>Authentication</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span>HTTP Header</span><button class="code-block-copy" onclick="copyCode(this)">Copy</button></div>
+        <pre><code>Authorization: Bearer YOUR_DEVMIND_TOKEN</code></pre>
+      </div>
+      <h3>Generate code</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span>POST /api/v1/generate</span><button class="code-block-copy" onclick="copyCode(this)">Copy</button></div>
+        <pre><code>{
+  <span class="str">"prompt"</span>: <span class="str">"Razorpay payment function with retry logic"</span>,
+  <span class="str">"language"</span>: <span class="str">"javascript"</span>,
+  <span class="str">"context"</span>: <span class="str">"// existing code context here"</span>,
+  <span class="str">"lang"</span>: <span class="str">"hinglish"</span>  <span class="cmt">// "english" | "hindi" | "hinglish"</span>
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="docs-section" id="changelog">
+      <h2>Changelog</h2>
+      <div class="roadmap-item"><div class="roadmap-status"><span class="status-badge status-done">Released</span></div><div><h4>v0.3.0 — Hinglish support</h4><p style="font-size:14px;color:var(--text-muted);margin-top:4px;">Full Hindi and Hinglish prompt understanding. Works with natural conversational language, not just formal Hindi.</p></div></div>
+      <div class="roadmap-item"><div class="roadmap-status"><span class="status-badge status-done">Released</span></div><div><h4>v0.2.0 — PR Review Bot</h4><p style="font-size:14px;color:var(--text-muted);margin-top:4px;">GitHub Actions integration for automated PR reviews. Catches bugs, security issues, and performance problems.</p></div></div>
+      <div class="roadmap-item"><div class="roadmap-status"><span class="status-badge status-done">Released</span></div><div><h4>v0.1.0 — VS Code Extension</h4><p style="font-size:14px;color:var(--text-muted);margin-top:4px;">Initial release. Code generation, inline suggestions, and context-aware completions.</p></div></div>
+    </div>
+
+    <div class="docs-section" id="roadmap">
+      <h2>Roadmap</h2>
+      <div class="roadmap-item"><div class="roadmap-status"><span class="status-badge status-progress">In Progress</span></div><div><h4>JetBrains Plugin</h4><p style="font-size:14px;color:var(--text-muted);margin-top:4px;">Full-featured IntelliJ, WebStorm, and PyCharm plugin. ETA: Q3 2025.</p></div></div>
+      <div class="roadmap-item"><div class="roadmap-status"><span class="status-badge status-progress">In Progress</span></div><div><h4>Legacy PHP → Laravel Migration</h4><p style="font-size:14px;color:var(--text-muted);margin-top:4px;">Automated migration tool for PHP 5.x/7.x codebases to Laravel 10+.</p></div></div>
+      <div class="roadmap-item"><div class="roadmap-status"><span class="status-badge status-planned">Planned</span></div><div><h4>Enterprise on-premise installer</h4><p style="font-size:14px;color:var(--text-muted);margin-top:4px;">One-click Docker Compose install for air-gapped enterprise environments.</p></div></div>
+      <div class="roadmap-item"><div class="roadmap-status"><span class="status-badge status-planned">Planned</span></div><div><h4>Razorpay / UPI integration wizard</h4><p style="font-size:14px;color:var(--text-muted);margin-top:4px;">Step-by-step guided integration for Indian payment gateways.</p></div></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script>
+function copyCode(btn) {
+  const code = btn.closest('.code-block').querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  // Highlight active sidebar link on scroll
+  const sections = document.querySelectorAll('.docs-section');
+  const links = document.querySelectorAll('.sidebar-link');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.sidebar-link[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin:'-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+});
+</script>
+</body>
+</html>
